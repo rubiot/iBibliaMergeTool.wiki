@@ -1,5 +1,7 @@
 Welcome to the iBibliaMergeTool wiki!
 
+![](https://github.com/rubiot/iBibliaMergeTool/blob/master/main-window.png)
+
 This is a tool to merge two different iBiblia projects into one. You choose one **source project**, from which data will be copied and one **destination project**, to which the data will be copied. Then you specify a filter that will be used to select the book/chapter/verse range that will be affected. You can test your filter to validate your range before clicking the "Merge projects!" button.
 
 **Warning**: Always make a backup of your projects double-check your settings before clicking the "Merge projects!" button. If you get the source and destination wrong you can destroy your work.
@@ -17,11 +19,23 @@ This is the common syntax used to list files in most operating systems. There ar
 
 Here are some examples of filters you can used using this syntax:
 
-* `Matthew*`: selects the whole book of Matthew. The pattern means _select all references that start with the text "Matthew", followed by any amount of characters_.
-* `? John*`: selects 1 John, 2 John and 3 John. The pattern means _select all references that start with any character, the a space character, then the word "John", followed by any amount of characters_.
-* `John 1:*`: selects the chapter 1 of the book of John. Warning: `John 1*` selects the chapters 1 and 10 through 19. Always put the `:` if you want to select a single chapter.
+* `Matthew*`: selects the whole book of Matthew.
+* `? John*`: selects 1 John, 2 John and 3 John.
+* `John 1:*`: selects the chapter 1 of the book of John. **Warning**: `John 1*` selects chapters 1 **and** 10 through 19 (any chapter number starting with `1`). Always put the `:` if you want to select a single chapter. And always test you filter before you make a merge.
 * `John 3:16`: selects only the 16th verse of the 3rd chapter of John.
 
 To copy several non-consecutive ranges using this mode you'll have to configure several filters and click the "Merge projects!" each time. But you can do that in a single pass using the next filter type.
 
-![](https://github.com/rubiot/iBibliaMergeTool/blob/master/main-window.png)
+### Advanced filter (regular expression)
+
+This uses full-fedged Regular Expressions giving you much finer control. All features can be consulted [here](https://docs.microsoft.com/pt-br/dotnet/standard/base-types/regular-expression-language-quick-reference). Here are the last examples in this new syntax:
+
+* `Matthew`: selects the whole book of Matthew.
+* `. John`: selects 1 John, 2 John and 3 John.
+* `John 1:`: selects the chapter 1 of the book of John. Warning: `John 1` selects the chapters 1 and 10 through 19. Always put the `:` if you want to select a single chapter. And always test you filter before you make a merge.
+* `John 3:16`: selects only the 16th verse of the 3rd chapter of John.
+
+And here are some new examples:
+
+* `John (9|10|11):`: selects chapters 9 through 11 of the book of John.
+* `Matthew|Mark|Luke|^John`: selects the 4 first New Testament books. The `^` before `John` is to avoid selecting also 1st, 2nd and 3rd John.
