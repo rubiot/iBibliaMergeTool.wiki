@@ -2,7 +2,7 @@ Welcome to the iBibliaMergeTool wiki!
 
 ![](https://github.com/rubiot/iBibliaMergeTool/blob/master/main-window-en.png)
 
-This is a tool to merge two different iBiblia projects into one. You choose one **source project**, from which data will be copied and one **destination project**, to which the data will be copied. Then you specify a filter that will be used to select the book/chapter/verse range that will be affected. You can test your filter to validate your range before clicking the "Merge projects!" button.
+This tool allows you to copy data from the **source project** to the **destination project**. You select what verses will be affected using the filter and you select what fields will be copied for each verse on the _"Fields to copy"_ section. Everytime you click  the button _"Merge projects!"_ the tool will find the affected range by applying the filter to both projects and, for each verse, copy the checked fields from the source to the destination project.
 
 **Warning**: Always make a backup of your projects double-check your settings before clicking the "Merge projects!" button. If you get the source and destination wrong you can destroy your work.
 
